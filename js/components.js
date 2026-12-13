@@ -57,7 +57,7 @@
           var dy = particles[a].y - particles[b].y;
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 120) {
-            ctx.strokeStyle = "rgba(92, 156, 255, " + (0.22 * (1 - dist / 120)) + ")";
+            ctx.strokeStyle = "rgba(8,102,245, " + (0.22 * (1 - dist / 120)) + ")";
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
@@ -67,7 +67,7 @@
         }
       }
       for (var j = 0; j < particles.length; j++) {
-        ctx.fillStyle = "rgba(92, 156, 255, 0.85)";
+        ctx.fillStyle = "rgba(8,102,245, 0.85)";
         ctx.beginPath();
         ctx.arc(particles[j].x, particles[j].y, 1.6, 0, Math.PI * 2);
         ctx.fill();

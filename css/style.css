@@ -14,13 +14,13 @@
   --text: #f5f6fa;
   --text-soft: #c8c9cc;
   --text-mute: #6c7288;
-  --blue-start: #0066ff;
-  --blue-end: #3b24fc;
+  --blue-start: #0866f5;
+  --blue-end: #0866f5;
   /* Accent plus clair (icônes, labels, liens survolés) — repris de la v4. */
-  --accent: #5c9cff;
+  --accent: #0866f5;
   --grad: linear-gradient(135deg, var(--blue-start), var(--blue-end));
-  --grad-soft: linear-gradient(135deg, rgba(0, 102, 255, 0.16), rgba(59, 36, 252, 0.16));
-  --success: #34d399;
+  --grad-soft: linear-gradient(135deg, rgba(8,102,245, 0.16), rgba(8,102,245, 0.16));
+  --success: #0866f5;
 
   /* Typographie */
   --font-display: "Plus Jakarta Sans", sans-serif;
@@ -40,7 +40,7 @@
   --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --shadow-glow: 0 14px 30px rgba(0, 102, 255, 0.35);
+  --shadow-glow: 0 14px 30px rgba(8,102,245, 0.35);
   --container-w: 1180px;
   /* Hauteur fluide : 56px en mobile étroit jusqu'à 76px à partir de 760px. */
   --header-h: clamp(56px, 4.5vw + 42px, 76px);
@@ -455,8 +455,8 @@ button {
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 102, 255, 0.35) 0%,
-    rgba(59, 36, 252, 0.18) 40%,
+    rgba(8,102,245, 0.35) 0%,
+    rgba(8,102,245, 0.18) 40%,
     rgba(0, 0, 0, 0) 72%
   );
   filter: blur(10px);
@@ -565,7 +565,7 @@ button {
 
 .benefit-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(0, 102, 255, 0.4);
+  border-color: rgba(8,102,245, 0.4);
 }
 
 .benefit-card .icon {
@@ -1126,7 +1126,7 @@ button {
   margin-top: 6px;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(8,102,245, 0.12);
   color: var(--success);
   font-size: 0.78rem;
   font-weight: 600;
@@ -1726,7 +1726,7 @@ button {
 }
 
 .fit-card .tag.positive {
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(8,102,245, 0.12);
   color: var(--success);
 }
 
@@ -2036,7 +2036,7 @@ button {
 
 .il-block.after {
   background: var(--grad-soft);
-  border-color: rgba(0, 102, 255, 0.3);
+  border-color: rgba(8,102,245, 0.3);
 }
 
 .il-block .label {
@@ -2498,7 +2498,7 @@ button {
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   background: var(--grad-soft);
-  border: 1px solid rgba(0, 102, 255, 0.3);
+  border: 1px solid rgba(8,102,245, 0.3);
   font-size: 0.87rem;
   font-weight: 600;
   color: var(--text);
@@ -2582,7 +2582,7 @@ button {
   font-size: 0.76rem;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(8,102,245, 0.12);
   color: var(--success);
   white-space: nowrap;
 }
@@ -2981,7 +2981,7 @@ button {
   font-size: 0.74rem;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(8,102,245, 0.12);
   color: var(--success);
 }
 
@@ -3230,15 +3230,15 @@ button {
    (.icon-mute, .icon, .check) et les chips. Introduites sur formation.html,
    généralisées à tout le site pour casser le bleu accent uniforme.
    ========================================================================== */
-.flash-green.icon-mute, .flash-green.icon, .flash-green.check { background: rgba(52, 211, 153, 0.16) !important; }
-.flash-green svg { stroke: #34d399 !important; }
-.flash-amber.icon-mute, .flash-amber.icon, .flash-amber.check { background: rgba(255, 176, 32, 0.16) !important; }
-.flash-amber svg { stroke: #ffb020 !important; }
-.flash-violet.icon-mute, .flash-violet.icon, .flash-violet.check { background: rgba(167, 139, 250, 0.16) !important; }
-.flash-violet svg { stroke: #a78bfa !important; }
-.flash-cyan.icon-mute, .flash-cyan.icon, .flash-cyan.check { background: rgba(34, 211, 238, 0.16) !important; }
-.flash-cyan svg { stroke: #22d3ee !important; }
-.flash-pink.icon-mute, .flash-pink.icon, .flash-pink.check { background: rgba(255, 79, 163, 0.16) !important; }
-.flash-pink svg { stroke: #ff4fa3 !important; }
-.flash-coral.icon-mute, .flash-coral.icon, .flash-coral.check { background: rgba(251, 113, 133, 0.16) !important; }
-.flash-coral svg { stroke: #fb7185 !important; }
+.flash-green.icon-mute, .flash-green.icon, .flash-green.check { background: rgba(8,102,245, 0.16) !important; }
+.flash-green svg { stroke: #0866f5 !important; }
+.flash-amber.icon-mute, .flash-amber.icon, .flash-amber.check { background: rgba(8,102,245, 0.16) !important; }
+.flash-amber svg { stroke: #0866f5 !important; }
+.flash-violet.icon-mute, .flash-violet.icon, .flash-violet.check { background: rgba(120,170,255, 0.16) !important; }
+.flash-violet svg { stroke: #78aaff !important; }
+.flash-cyan.icon-mute, .flash-cyan.icon, .flash-cyan.check { background: rgba(8,102,245, 0.16) !important; }
+.flash-cyan svg { stroke: #0866f5 !important; }
+.flash-pink.icon-mute, .flash-pink.icon, .flash-pink.check { background: rgba(8,102,245, 0.16) !important; }
+.flash-pink svg { stroke: #0866f5 !important; }
+.flash-coral.icon-mute, .flash-coral.icon, .flash-coral.check { background: rgba(230,74,26, 0.16) !important; }
+.flash-coral svg { stroke: #e64a1a !important; }

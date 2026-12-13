@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<!-- PAGE MODÈLE : exemples fictifs. Volontairement non indexée et absente du menu / du sitemap.
+     Quand les vraies réalisations sont prêtes : retirer la ligne "robots" ci-dessous, ajouter une balise canonical,
+     remplacer les textes et les vidéos (voir les commentaires "REMPLACER" plus bas), puis ajouter la page au sitemap et au menu. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Réalisations (modèle) | DecIA</title>
+<meta name="description" content="Modèle de page réalisations DecIA : démonstrations animées des applications, cible client et principales fonctionnalités.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.demo-note{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:"DM Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0866f5;background:rgba(8,102,245,.10);border:1px solid rgba(8,102,245,.35);padding:8px 14px;border-radius:99px}
+
+/* ===== Carrousel "coverflow" entre les applications ===== */
+.cf{--w:min(62vw,760px);position:relative;margin:0 calc(50% - 50vw)}
+.cf-track{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px 0 46px;-webkit-overflow-scrolling:touch}
+.cf-track::-webkit-scrollbar{display:none}
+.cf-track::before,.cf-track::after{content:"";flex:0 0 calc(50% - var(--w)/2)}
+.cf-item{flex:0 0 var(--w);scroll-snap-align:center;list-style:none;cursor:pointer}
+.cf-card{position:relative;transform-origin:center;will-change:transform;transform:perspective(1500px) translateX(calc(var(--dc,0)*-17%)) rotateY(calc(var(--dc,0)*-16deg)) scale(calc(1 - var(--a,0)*.13));backface-visibility:hidden}
+.cf-frame{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 34px 80px rgba(18,38,78,.28),0 0 0 1px rgba(64,80,111,.12)}
+.cf-frame video,.cf-frame .demo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.cf-dim{position:absolute;inset:0;background:#0B1224;opacity:calc(var(--a,0)*.6);pointer-events:none}
+.cf-live{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:7px;font-family:"DM Sans",sans-serif;font-size:11.5px;font-weight:700;color:#fff;background:rgba(10,16,32,.82);padding:6px 12px;border-radius:99px;box-shadow:0 0 0 1px rgba(255,255,255,.14);opacity:0;transition:opacity .3s ease;z-index:6;pointer-events:none}
+.cf-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#0866f5;box-shadow:0 0 0 0 rgba(8,102,245,.7);animation:livePing 1.6s infinite}
+.cf-item.act .cf-live{opacity:1}
+@keyframes livePing{70%{box-shadow:0 0 0 7px rgba(8,102,245,0)}100%{box-shadow:0 0 0 0 rgba(8,102,245,0)}}
+.cf-nav{all:unset;box-sizing:border-box;position:absolute;top:calc(34px + (var(--w) * .625) / 2 - 24px);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0E1628;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(18,38,78,.25),0 0 0 1px rgba(64,80,111,.12);font-size:20px;font-weight:700;z-index:10;transition:transform .2s ease,background .2s ease,color .2s ease}
+.cf-nav:hover{background:#0866f5;color:#fff;transform:scale(1.08)}
+.cf-nav:focus-visible{outline:3px solid #0866f5;outline-offset:3px}
+.cf-nav.prev{left:calc(50% - var(--w)/2 - 62px)}
+.cf-nav.next{right:calc(50% - var(--w)/2 - 62px)}
+.cf-dots{display:flex;justify-content:center;gap:9px;margin-top:-6px}
+.cf-dot{all:unset;box-sizing:border-box;width:9px;height:9px;border-radius:50%;background:rgba(64,80,111,.25);cursor:pointer;transition:width .25s ease,background .25s ease}
+.cf-dot[aria-current="true"]{width:30px;border-radius:9px;background:#0866f5}
+
+/* ===== Fiche de l'application affichée ===== */
+.cf-infos{margin-top:34px}
+.cf-info{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.cf-info.act{display:grid;animation:infoIn .5s ease both}
+@keyframes infoIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ci-tag{display:inline-block;font-family:"DM Sans",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);padding:6px 12px;border-radius:20px;margin-bottom:14px}
+.ci-main h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.15;margin:0 0 12px;color:#0E1628}
+.ci-main>p{font-size:15.5px;line-height:1.6;color:#40506F;font-weight:600;margin:0 0 22px}
+.ci-target{padding:18px 20px;border-radius:18px;background:#F4F7FC;border:1px solid rgba(64,80,111,.10);margin-bottom:22px}
+.ci-label{display:block;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.ci-target p{font-size:14.5px;line-height:1.55;color:#263653;font-weight:600;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin:0}
+.chips span{font-size:12.5px;font-weight:700;color:#40506F;background:#fff;border:1px solid rgba(64,80,111,.12);padding:6px 11px;border-radius:99px}
+.ci-card{padding:26px 26px 22px;border-radius:22px;background:#fff;border:1px solid color-mix(in srgb,var(--ac) 22%,#fff);box-shadow:0 20px 50px rgba(18,38,78,.08);display:flex;flex-direction:column}
+.feat{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.feat li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#40506F;font-weight:600}
+.feat li b{display:block;font-weight:800;color:#0E1628;font-size:14.5px}
+.feat li i{flex:none;width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--ac) 12%,#fff);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.feat li i svg{width:14px;height:14px;stroke:var(--ac);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:20px}
+.res{padding:12px 12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 7%,#fff)}
+.res b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:22px;letter-spacing:-.04em;color:var(--ac);line-height:1.1}
+.res span{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#40506F;line-height:1.3}
+.res-note{font-size:11px;color:#8793AB;font-weight:600;margin:10px 2px 0}
+
+/* ===== Démos animées (motion design) : dimensionnées en cqw, donc nettes à toute taille ===== */
+.demo{container-type:inline-size;position:relative;background:#fff;overflow:hidden}
+.demo,.demo *{box-sizing:border-box}
+.m{height:100%;display:flex;flex-direction:column;font-family:"DM Sans",system-ui,sans-serif;font-size:1.6cqw;color:#263653;text-align:left}
+.m-bar{height:5.2cqw;flex:none;background:#EEF2F8;display:flex;align-items:center;gap:1cqw;padding:0 2cqw}
+.m-bar i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#C9D2E3}
+.m-bar span{margin-left:2cqw;background:#fff;border-radius:2cqw;padding:.5cqw 2.4cqw;font-size:1.35cqw;color:#8793AB;font-weight:600}
+.m-body{flex:1;display:flex;min-height:0}
+.m-side{width:17cqw;flex:none;background:#F7F9FC;border-right:1px solid #E6EBF3;padding:2cqw 1.5cqw}
+.m-side b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:2cqw;letter-spacing:-.03em;color:var(--ac);margin-bottom:2cqw;line-height:1.25}
+.m-side ul{list-style:none;margin:0;padding:0}
+.m-side li{padding:.95cqw 1.2cqw;border-radius:1cqw;font-size:1.45cqw;font-weight:700;color:#6A7690;margin-bottom:.4cqw;white-space:nowrap;line-height:1.25;transition:background .3s ease,color .3s ease}
+.m-side li.on{background:color-mix(in srgb,var(--ac) 13%,#fff);color:var(--ac)}
+.m-main{flex:1;min-width:0;position:relative}
+.scr{position:absolute;inset:0;padding:2.2cqw 2.6cqw;opacity:0;transform:translateX(2.4cqw);transition:opacity .45s ease,transform .45s ease;pointer-events:none;overflow:hidden}
+.scr.on{opacity:1;transform:none}
+.scr h4{font-family:"Plus Jakarta Sans",sans-serif;font-size:2.3cqw;letter-spacing:-.03em;margin:0 0 1.8cqw;color:#0E1628}
+.m-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-bottom:1.8cqw}
+.m-kpi{border:1px solid #E6EBF3;border-radius:1.2cqw;padding:1.3cqw 1.5cqw;background:#fff}
+.m-kpi small{display:block;font-size:1.25cqw;font-weight:700;color:#8793AB}
+.m-kpi strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:3.1cqw;letter-spacing:-.04em;color:#0E1628;line-height:1.15;margin:.3cqw 0}
+.m-kpi em{font-style:normal;font-size:1.25cqw;font-weight:800;color:#0866f5}
+.m-chart{border:1px solid #E6EBF3;border-radius:1.2cqw;padding:1.4cqw 1.6cqw}
+.m-chart small{display:block;font-size:1.3cqw;font-weight:700;color:#6A7690;margin-bottom:1.2cqw}
+.m-bars{display:flex;align-items:flex-end;gap:1.4cqw;height:13cqw}
+.m-bars span{flex:1;border-radius:.7cqw .7cqw 0 0;background:color-mix(in srgb,var(--ac) 28%,#fff);transform-origin:bottom}
+.m-bars span:last-child{background:var(--ac)}
+.m-table{border:1px solid #E6EBF3;border-radius:1.2cqw;overflow:hidden}
+.m-row{display:grid;gap:1cqw;align-items:center;padding:1.15cqw 1.6cqw;border-top:1px solid #EEF2F8;font-size:1.4cqw;font-weight:600;background:#fff}
+.m-row.h{background:#F7F9FC;font-size:1.2cqw;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#8793AB;border-top:0}
+.m-row div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p{font-style:normal;display:inline-block;font-size:1.2cqw;font-weight:800;padding:.4cqw 1.1cqw;border-radius:2cqw;white-space:nowrap}
+.p.ok{background:rgba(8,102,245,.14);color:#0866f5}
+.p.info{background:rgba(8,102,245,.12);color:#0866f5}
+.p.warn{background:rgba(8,102,245,.2);color:#0866f5}
+.p.bad{background:rgba(230,74,26,.14);color:#0866f5}
+.p.mute{background:#EEF2F8;color:#6A7690}
+.pf{position:relative;display:inline-block}
+.pf .b{position:absolute;left:0;top:0;opacity:0}
+.m-kan{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.m-col{background:#F7F9FC;border-radius:1.2cqw;padding:1.2cqw}
+.m-col>small{display:flex;justify-content:space-between;font-size:1.25cqw;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#6A7690;margin-bottom:1cqw}
+.m-card{background:#fff;border:1px solid #E6EBF3;border-radius:1cqw;padding:1.1cqw 1.2cqw;margin-bottom:.9cqw;border-left:.45cqw solid var(--ac)}
+.m-card b{display:block;font-size:1.4cqw;color:#0E1628}
+.m-card span{font-size:1.25cqw;font-weight:700;color:#6A7690}
+/* curseur, notification, barre de lecture */
+.cur{position:absolute;left:62cqw;top:44cqw;width:2.8cqw;height:2.8cqw;z-index:7;opacity:0;pointer-events:none;transition:left .9s cubic-bezier(.45,0,.2,1),top .9s cubic-bezier(.45,0,.2,1),opacity .3s ease;filter:drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.3))}
+.cur svg{width:100%;height:100%;display:block}
+.cur::after{content:"";position:absolute;left:-.9cqw;top:-.9cqw;width:3cqw;height:3cqw;border-radius:50%;border:.25cqw solid var(--ac);opacity:0}
+.cur.click::after{animation:rip .55s ease-out}
+.demo.playing .cur{opacity:1}
+.toast{position:absolute;right:2.4cqw;bottom:3cqw;z-index:6;display:flex;align-items:center;gap:1cqw;background:#0E1628;color:#fff;font-size:1.45cqw;font-weight:700;padding:1.1cqw 1.6cqw;border-radius:1.3cqw;box-shadow:0 1.2cqw 3cqw rgba(14,22,40,.35);opacity:0;transform:translateY(2cqw);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.toast::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#0866f5;font-size:1.4cqw}
+.toast.show{opacity:1;transform:none}
+.dbar{position:absolute;left:0;right:0;bottom:0;height:.55cqw;background:rgba(64,80,111,.12);z-index:8}
+.dbar i{display:block;height:100%;width:0;background:var(--ac)}
+.demo.playing .dbar i{animation:prog var(--dur,13s) linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+@keyframes rip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes fUp{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sIn{from{opacity:0;transform:translateX(-2.4cqw)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(1cqw)}to{opacity:1;transform:none}}
+@keyframes fOut{to{opacity:0}}
+@keyframes fIn{to{opacity:1}}
+@keyframes hl{0%,100%{background:#fff}40%,70%{background:color-mix(in srgb,var(--ac) 9%,#fff)}}
+.demo.playing .scr.on .m-kpi{animation:fUp .6s both;animation-delay:calc(var(--i)*.12s + .25s)}
+.demo.playing .scr.on .m-chart{animation:fUp .6s .45s both}
+.demo.playing .scr.on .m-bars span{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.09s + .7s)}
+.demo.playing .scr.on .m-row:not(.h){animation:sIn .5s both;animation-delay:calc(var(--i)*.14s + .3s)}
+.demo.playing .scr.on .m-row.flip{animation:sIn .5s both,hl 2.4s 1.5s ease both;animation-delay:calc(var(--i)*.14s + .3s),1.5s}
+.demo.playing .scr.on .pf .a{animation:fOut .3s 1.9s forwards}
+.demo.playing .scr.on .pf .b{animation:fIn .4s 1.9s forwards}
+.demo.playing .scr.on .m-card{animation:pop .5s both;animation-delay:calc(var(--i)*.12s + .35s)}
+
+@media (max-width:900px){
+  .cf{--w:82vw}
+  .cf-nav{display:none}
+  .cf-info{grid-template-columns:1fr}
+  .cf-card{transform:perspective(1200px) translateX(calc(var(--dc,0)*-12%)) rotateY(calc(var(--dc,0)*-12deg)) scale(calc(1 - var(--a,0)*.1))}
+}
+@media (prefers-reduced-motion:reduce){
+  .cf-track{scroll-behavior:auto}
+  .cf-card{transform:none}
+  .cf-live::before{animation:none}
+  .cf-info.act{animation:none}
+}
+.cta.single{grid-template-columns:1fr;max-width:640px;margin:0 auto;text-align:center}
+.cta.single .pillk{margin:0 auto 30px}
+.cta.single .btn{margin:0 auto}
+</style>
+</head>
+<body id="top" class="flat">
+
+<header class="hdr" id="hdr" data-theme="sombre">
+  <div class="pill">
+    <a class="brand" href="index.html#top" aria-label="DecIA — accueil"><img class="lw" src="assets/logo.png" alt="DecIA"><img class="ld" src="assets/logo-dark.png" alt="DecIA"></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="index.html#offre">Solutions</a>
+      <a href="audit.html">Audit</a>
+      <a href="formation.html">Formation</a>
+      <a href="etudes-de-cas.html">Étude de cas</a>
+      <a href="ressources.html">Ressources</a>
+    </nav>
+    <a class="btn sm" href="rendez-vous.html">Réserver un appel</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobmenu" id="mobmenu">
+    <a href="index.html#offre">Solutions</a><a href="audit.html">Audit</a><a href="formation.html">Formation</a><a href="etudes-de-cas.html">Étude de cas</a><a href="ressources.html">Ressources</a>
+    <a href="rendez-vous.html" style="background:#e64a1a;text-align:center;margin-top:6px">Réserver un appel</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO — fond sombre ===== -->
+<section class="sheet t-sombre hero" data-theme="sombre" style="z-index:1">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="eyebrow rv"><i><svg viewBox="0 0 24 24"><path d="M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5z" fill="#fff"/></svg></i>Réalisations</div>
+      <h1 class="h rv" style="--d:.06s"><span class="gt">Des applications adaptées</span> <span class="serif" style="font-size:1.05em">à chaque besoin</span></h1>
+      <p class="lead rv" style="--d:.1s;margin-left:auto;margin-right:auto">Applications, automatisations et assistants IA livrés à des TPE et PME : à qui ils s’adressent, ce qu’ils font, et à quoi ils ressemblent. Faites défiler pour voir les autres applications.</p>
+      <div class="demo-note rv" style="--d:.14s">Page modèle · exemples fictifs</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARROUSEL ENTRE LES APPLICATIONS — fond blanc =====
+     AJOUTER UNE APPLICATION : ajouter une <li class="cf-item"> dans le carrousel ET un <div class="cf-info"> dans « cf-infos »
+        (même ordre !), puis, si vous gardez des démos factices, une entrée dans le script en bas de page.
+     REMPLACER LA DÉMO FACTICE PAR UNE VRAIE VIDÉO (motion design des écrans de l’application) :
+        dans la <li>, remplacer
+           <div class="demo" data-demo="r1" ...></div>
+        par
+           <video src="assets/realisations/mon-app.mp4" poster="assets/realisations/mon-app.jpg" muted loop playsinline preload="none"></video>
+        Format conseillé : MP4 (H.264), 16:10 (1600×1000), 10 à 20 secondes, sans son, moins de 4 Mo, sans données clients réelles.
+        Le carrousel lance la vidéo quand l’application est au centre et la met en pause sinon. -->
+<section class="sheet t-blanc" data-theme="blanc" style="z-index:2;padding-top:70px;padding-bottom:80px;overflow:hidden">
+  <div class="container">
+    <div class="cf rv" id="cf" style="margin:0 calc(50% - 50vw)" aria-roledescription="carrousel" aria-label="Applications réalisées">
+      <button class="cf-nav prev" type="button" aria-label="Application précédente">←</button>
+      <ul class="cf-track" style="margin:0;padding-left:0">
+        <li class="cf-item act" style="--ac:#0866f5" aria-label="DevisExpress, 1 sur 3">
+          <div class="cf-card"><div class="cf-frame">
+            <div class="demo" data-demo="r1" role="img" aria-label="Démonstration animée de l’application DevisExpress"></div>
+            <span class="cf-live">Démo en lecture</span><i class="cf-dim"></i>
+          </div></div>
+        </li>
+        <li class="cf-item" style="--ac:#0866f5" aria-label="DossierPlus, 2 sur 3">
+          <div class="cf-card"><div class="cf-frame">
+            <div class="demo" data-demo="r2" role="img" aria-label="Démonstration animée de l’application DossierPlus"></div>
+            <span class="cf-live">Démo en lecture</span><i class="cf-dim"></i>
+          </div></div>
+        </li>
+        <li class="cf-item" style="--ac:#0866f5" aria-label="TablePilote, 3 sur 3">
+          <div class="cf-card"><div class="cf-frame">
+            <div class="demo" data-demo="r3" role="img" aria-label="Démonstration animée de l’application TablePilote"></div>
+            <span class="cf-live">Démo en lecture</span><i class="cf-dim"></i>
+          </div></div>
+        </li>
+      </ul>
+      <button class="cf-nav next" type="button" aria-label="Application suivante">→</button>
+    </div>
+    <div class="cf-dots" role="tablist" aria-label="Choisir une application"></div>
+
+    <div class="cf-infos">
+
+      <!-- Fiche 1 -->
+      <div class="cf-info act" style="--ac:#0866f5">
+        <div class="ci-main">
+          <span class="ci-tag">Exemple — artisanat / bâtiment</span>
+          <h3>DevisExpress : le devis prêt avant la fin de l’appel</h3>
+          <p>Une application qui transforme un échange client en devis chiffré, l’envoie, le relance et suit la signature.</p>
+          <div class="ci-target">
+            <span class="ci-label">Cible client</span>
+            <p>Artisans et TPE du bâtiment qui rédigent leurs devis le soir ou le week-end et perdent des chantiers par manque de réactivité.</p>
+            <div class="chips"><span>1 à 10 salariés</span><span>20+ devis par mois</span><span>Électricien · plombier · maçon</span></div>
+          </div>
+          <a class="btn blue" href="pre-diagnostic.html">Réaliser un pré-diagnostic gratuit</a>
+        </div>
+        <div class="ci-card">
+          <span class="ci-label">Principales fonctionnalités</span>
+          <ul class="feat">
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Devis généré depuis l’échange</b>Mail ou note vocale transformés en devis chiffré.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Catalogue prix et matériaux</b>Vos tarifs et marges, mis à jour en un seul endroit.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Relances automatiques</b>Les devis restés sans réponse sont relancés pour vous.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Signature en ligne</b>Suivi des devis signés et des acomptes.</span></li>
+          </ul>
+          <div class="results"><div class="res"><b>6 h</b><span>récupérées par semaine</span></div><div class="res"><b>&lt; 10 min</b><span>pour envoyer un devis</span></div><div class="res"><b>+18 %</b><span>de devis signés</span></div></div>
+          <p class="res-note">Résultats indicatifs d’un exemple fictif.</p>
+        </div>
+      </div>
+
+      <!-- Fiche 2 -->
+      <div class="cf-info" style="--ac:#0866f5">
+        <div class="ci-main">
+          <span class="ci-tag">Exemple — juridique / comptable</span>
+          <h3>DossierPlus : plus aucune pièce client oubliée</h3>
+          <p>Un espace de suivi qui liste les pièces attendues pour chaque dossier et relance les clients jusqu’à ce que tout soit reçu.</p>
+          <div class="ci-target">
+            <span class="ci-label">Cible client</span>
+            <p>Cabinets comptables et juridiques qui collectent des dizaines de documents par mail à chaque échéance et passent leurs journées à relancer.</p>
+            <div class="chips"><span>3 à 30 collaborateurs</span><span>Échéances récurrentes</span><span>Expert-comptable · avocat · notaire</span></div>
+          </div>
+          <a class="btn blue" href="pre-diagnostic.html">Réaliser un pré-diagnostic gratuit</a>
+        </div>
+        <div class="ci-card">
+          <span class="ci-label">Principales fonctionnalités</span>
+          <ul class="feat">
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Checklist par dossier</b>La liste des pièces attendues se crée toute seule.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Relances ciblées</b>Seules les pièces manquantes sont réclamées au client.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Dépôt sécurisé</b>Le client envoie ses documents depuis un lien.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Tableau de bord d’équipe</b>Avancement par collaborateur et par échéance.</span></li>
+          </ul>
+          <div class="results"><div class="res"><b>74 %</b><span>de dossiers complets à J-15</span></div><div class="res"><b>−60 %</b><span>de relances manuelles</span></div><div class="res"><b>2 j</b><span>gagnés sur chaque clôture</span></div></div>
+          <p class="res-note">Résultats indicatifs d’un exemple fictif.</p>
+        </div>
+      </div>
+
+      <!-- Fiche 3 -->
+      <div class="cf-info" style="--ac:#0866f5">
+        <div class="ci-main">
+          <span class="ci-tag">Exemple — restauration / hôtellerie</span>
+          <h3>TablePilote : réservations et avis au même endroit</h3>
+          <p>Un assistant qui centralise les réservations de toutes les plateformes, évite les doublons et prépare les réponses aux avis.</p>
+          <div class="ci-target">
+            <span class="ci-label">Cible client</span>
+            <p>Restaurants indépendants et petits hôtels qui reçoivent des réservations par téléphone, mail et plateformes, sans vue d’ensemble.</p>
+            <div class="chips"><span>Établissement indépendant</span><span>Moins de 30 chambres / 80 couverts</span><span>Gérant · chef · réceptionniste</span></div>
+          </div>
+          <a class="btn blue" href="pre-diagnostic.html">Réaliser un pré-diagnostic gratuit</a>
+        </div>
+        <div class="ci-card">
+          <span class="ci-label">Principales fonctionnalités</span>
+          <ul class="feat">
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Agenda unique</b>Toutes les sources de réservation au même endroit.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Anti-doublon</b>Une table réservée deux fois est détectée avant le service.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Réponses aux avis assistées</b>Un brouillon dans votre ton, à valider d’un clic.</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Alertes SMS et mail</b>Avis négatif ou créneau saturé : vous êtes prévenu.</span></li>
+          </ul>
+          <div class="results"><div class="res"><b>0</b><span>double réservation</span></div><div class="res"><b>&lt; 24 h</b><span>pour répondre à un avis</span></div><div class="res"><b>4,6 ★</b><span>note moyenne en ligne</span></div></div>
+          <p class="res-note">Résultats indicatifs d’un exemple fictif.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA — fond sombre ===== -->
+<section class="sheet t-sombre" data-theme="sombre" style="z-index:3;padding-top:80px;padding-bottom:80px" id="contact">
+  <div class="container cta single">
+    <div>
+      <h2 class="h rv" style="--d:.06s">Et si la prochaine réalisation <span class="serif" style="font-size:1.05em">était la vôtre ?</span></h2>
+      <a class="btn rv" style="--d:.12s;margin-top:30px" href="pre-diagnostic.html">Réaliser un pré-diagnostic gratuit</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="ft">
+      <div><a href="index.html#top"><img src="assets/logo.png" alt="DecIA"></a><p>L’IA pour les décideurs.<br>Audit · Automatisation · Agents IA · Formation.<br>Plus d’efficacité. Moins de tâches inutiles.</p></div>
+      <div class="col" style="text-align:center;align-items:center"><h4>Navigation</h4><a href="index.html#offre">Solutions</a><a href="audit.html">Audit</a><a href="formation.html">Formation</a><a href="etudes-de-cas.html">Étude de cas</a><a href="ressources.html">Ressources</a></div>
+      <div class="col" style="text-align:center;align-items:center"><h4>Contact</h4><a href="mailto:contact@decia.fr">contact@decia.fr</a><a href="tel:+33689180195">+33 6 89 18 01 95</a></div>
+      <div class="col" style="text-align:center;align-items:center"><h4>Suivez-nous</h4><a href="https://www.linkedin.com/company/deciafr/about/" aria-label="LinkedIn" style="display:inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 0 1 4 0v3M12 13v3"/></svg></a></div>
+    </div>
+    <div class="fb"><span>© 2026 DecIA. Tous droits réservés.</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span></div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+(function(){
+  /* ===== 1. Démos animées factices (données fictives) — à remplacer par de vraies vidéos, voir le commentaire plus haut ===== */
+  var NAV1=["Tableau de bord","Devis","Clients","Catalogue","Réglages"],
+      NAV2=["Vue d’ensemble","Dossiers","Pièces","Relances","Équipe"],
+      NAV3=["Aujourd’hui","Réservations","Avis","Plateformes","Réglages"];
+  var DEMOS={
+    r1:{app:"DevisExpress",url:"app.exemple.fr/devis",nav:NAV1,screens:[
+      {nav:0,type:"dash",title:"Tableau de bord · mars",kpis:[["Devis envoyés","42","+12 %"],["Taux de signature","38 %","+6 pts"],["Délai moyen d’envoi","8 min","−1 h 52"]],chart:"Devis envoyés par semaine",bars:[38,52,44,70,62,88,76]},
+      {nav:1,type:"table",title:"Devis",toast:"Devis D-0415 envoyé · relance programmée à J+3",cols:"1fr 2.4fr 1fr 1fr",head:["N°","Chantier","Montant","Statut"],rows:[["D-0412","Salle de bain · M. Martin","3 480 €",["Signé","ok"]],["D-0413","Toiture · Mme Leroy","12 900 €",["Envoyé","info"]],["D-0414","Terrasse bois · M. Petit","5 150 €",["Relancé","warn"]],["D-0415","Peinture · Syndic exemple","2 760 €",["À envoyer","mute","Envoyé","info"]],["D-0416","Isolation combles · M. Bernard","6 320 €",["Signé","ok"]]]},
+      {nav:1,type:"kan",title:"Pipeline des devis",cols:[["À envoyer",[["Peinture · Syndic","2 760 €"],["Carrelage · M. Roux","1 940 €"]]],["Envoyés",[["Toiture · Mme Leroy","12 900 €"],["Terrasse · M. Petit","5 150 €"],["Cuisine · Mme Faure","8 200 €"]]],["Signés",[["Salle de bain · M. Martin","3 480 €"],["Isolation · M. Bernard","6 320 €"]]]]}]},
+    r2:{app:"DossierPlus",url:"app.exemple.fr/dossiers",nav:NAV2,screens:[
+      {nav:0,type:"dash",title:"Clôture annuelle",kpis:[["Dossiers complets","74 %","+9 pts"],["Pièces manquantes","63","−28"],["Relances envoyées","118","automatiques"]],chart:"Dossiers complétés par jour",bars:[20,34,41,55,62,70,78]},
+      {nav:2,type:"table",title:"Pièces attendues",toast:"Relance envoyée à Client 1063 · taxe foncière",cols:"2.2fr 1.6fr 1fr 1fr",head:["Dossier","Pièce","Échéance","Statut"],rows:[["Client 1042 · SARL Exemple","Relevés bancaires","15 mars",["Reçu","ok"]],["Client 1057 · EI Exemple","Factures d’achat","15 mars",["Relancé","warn"]],["Client 1063 · SCI Exemple","Taxe foncière","20 mars",["Manquant","bad","Relancé","warn"]],["Client 1071 · SAS Exemple","Contrat de bail","20 mars",["Reçu","ok"]],["Client 1088 · SARL Exemple","Bulletins de paie","22 mars",["En attente","mute"]]]},
+      {nav:1,type:"kan",title:"Suivi par statut",cols:[["À relancer",[["Client 1063","Taxe foncière"],["Client 1094","Bilan N-1"]]],["En attente",[["Client 1088","Bulletins de paie"],["Client 1057","Factures d’achat"],["Client 1101","Extrait Kbis"]]],["Complets",[["Client 1042","12 / 12 pièces"],["Client 1071","9 / 9 pièces"]]]]}]},
+    r3:{app:"TablePilote",url:"app.exemple.fr/service",nav:NAV3,screens:[
+      {nav:0,type:"dash",title:"Service du soir",kpis:[["Couverts attendus","86","+14"],["Tables libres","5","sur 24"],["Note moyenne","4,6 ★","+0,2"]],chart:"Réservations par créneau",bars:[25,60,90,72,45,30,18]},
+      {nav:1,type:"table",title:"Réservations",cols:"1fr 1.8fr .8fr 1.4fr",head:["Heure","Nom","Pers.","Source"],rows:[["19:00","Table Martin","2",["Téléphone","mute"]],["19:30","Table Durand","4",["Plateforme A","info"]],["20:00","Table Bernard","6",["Site web","ok"]],["20:00","Table Petit","2",["Plateforme B","info"]],["20:30","Table Roux","3",["Doublon évité","warn"]]]},
+      {nav:2,type:"table",title:"Avis clients",toast:"Brouillon de réponse prêt · avis 2 ★",cols:".8fr 3fr 1.3fr",head:["Note","Extrait","Réponse"],rows:[["5 ★","Accueil chaleureux, plats généreux…",["Brouillon prêt","ok"]],["2 ★","Attente trop longue un samedi soir…",["À traiter","bad","Brouillon prêt","ok"]],["4 ★","Très bon rapport qualité-prix…",["Brouillon prêt","ok"]],["5 ★","Service impeccable, on reviendra…",["Publié","mute"]],["3 ★","Plat moyen mais cadre agréable…",["À valider","warn"]]]}]}
+  };
+  var SCR_MS=4400, CUR_SVG='<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 4 7-3 1-4-7-5 4z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  function pill(c){
+    if(typeof c!=="object")return c;
+    if(c.length===4)return '<span class="pf"><em class="p a '+c[1]+'">'+c[0]+'</em><em class="p b '+c[3]+'">'+c[2]+'</em></span>';
+    return '<em class="p '+c[1]+'">'+c[0]+'</em>';
+  }
+  function body(s){
+    var h='<h4>'+s.title+'</h4>';
+    if(s.type==="dash"){
+      h+='<div class="m-kpis">'+s.kpis.map(function(k,i){return '<div class="m-kpi" style="--i:'+i+'"><small>'+k[0]+'</small><strong>'+k[1]+'</strong><em>'+k[2]+'</em></div>'}).join('')+'</div>';
+      h+='<div class="m-chart"><small>'+s.chart+'</small><div class="m-bars">'+s.bars.map(function(v,i){return '<span style="height:'+v+'%;--i:'+i+'"></span>'}).join('')+'</div></div>';
+    }else if(s.type==="table"){
+      h+='<div class="m-table"><div class="m-row h" style="grid-template-columns:'+s.cols+'">'+s.head.map(function(c){return '<div>'+c+'</div>'}).join('')+'</div>'+
+        s.rows.map(function(r,i){var flip=r.some(function(c){return typeof c==="object"&&c.length===4});
+          return '<div class="m-row'+(flip?' flip':'')+'" style="grid-template-columns:'+s.cols+';--i:'+i+'">'+r.map(function(c){return '<div>'+pill(c)+'</div>'}).join('')+'</div>'}).join('')+'</div>';
+    }else{
+      var n=0;
+      h+='<div class="m-kan">'+s.cols.map(function(c){return '<div class="m-col"><small><span>'+c[0]+'</span><span>'+c[1].length+'</span></small>'+
+        c[1].map(function(x){return '<div class="m-card" style="--i:'+(n++)+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'}).join('')+'</div>';
+    }
+    return h;
+  }
+  function build(el,d){
+    el.innerHTML='<div class="m"><div class="m-bar"><i></i><i></i><i></i><span>'+d.url+'</span></div><div class="m-body"><aside class="m-side"><b>'+d.app+'</b><ul>'+
+      d.nav.map(function(n,i){return '<li'+(i===d.screens[0].nav?' class="on"':'')+'>'+n+'</li>'}).join('')+'</ul></aside><div class="m-main">'+
+      d.screens.map(function(s,i){return '<div class="scr'+(i===0?' on':'')+'">'+body(s)+'</div>'}).join('')+'</div></div></div>'+
+      '<div class="cur">'+CUR_SVG+'</div><div class="toast"></div><div class="dbar"><i></i></div>';
+    el.style.setProperty('--dur',(d.screens.length*SCR_MS/1000)+'s');
+  }
+  function Demo(el){
+    var d=DEMOS[el.getAttribute('data-demo')];
+    if(!d)return null;
+    build(el,d);
+    var scr=[].slice.call(el.querySelectorAll('.scr')),lis=[].slice.call(el.querySelectorAll('.m-side li')),
+        cur=el.querySelector('.cur'),toast=el.querySelector('.toast'),T=[],idx=0,on=false;
+    function later(fn,ms){T.push(setTimeout(fn,ms))}
+    function navPos(k){return {x:9,y:13.6+4.1*k}}
+    function show(i){
+      idx=i;scr.forEach(function(s,j){s.classList.toggle('on',j===i)});
+      lis.forEach(function(l,j){l.classList.toggle('on',j===d.screens[i].nav)});
+      toast.classList.remove('show');
+    }
+    function step(){
+      if(!on)return;
+      var s=d.screens[idx],next=(idx+1)%d.screens.length,p=navPos(d.screens[next].nav);
+      cur.classList.remove('click');
+      cur.style.left=(34+((idx*17)%26))+'cqw';cur.style.top=(26+((idx*9)%12))+'cqw';
+      if(s.toast){toast.textContent=s.toast;later(function(){toast.classList.add('show')},1700);later(function(){toast.classList.remove('show')},3500)}
+      later(function(){cur.style.left=p.x+'cqw';cur.style.top=p.y+'cqw'},2900);
+      later(function(){cur.classList.add('click')},3850);
+      later(function(){show(next);step()},SCR_MS);
+    }
+    return {
+      play:function(){if(on)return;on=true;show(0);cur.style.left='62cqw';cur.style.top='44cqw';el.classList.add('playing');
+        // petit délai pour que l'animation de la barre de lecture redémarre proprement
+        later(step,60)},
+      stop:function(){on=false;T.forEach(clearTimeout);T=[];el.classList.remove('playing');cur.classList.remove('click');show(0)}
+    };
+  }
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var players=[].slice.call(document.querySelectorAll('.cf-item')).map(function(li){
+    var demoEl=li.querySelector('[data-demo]'),vid=li.querySelector('video'),p=demoEl?Demo(demoEl):null;
+    return {
+      play:function(){if(reduce)return;if(p)p.play();else if(vid){try{vid.play()}catch(e){}}},
+      stop:function(){if(p)p.stop();else if(vid){vid.pause();try{vid.currentTime=0}catch(e){}}}
+    };
+  });
+
+  /* ===== 2. Carrousel coverflow ===== */
+  var cf=document.getElementById('cf'),track=cf.querySelector('.cf-track'),items=[].slice.call(track.querySelectorAll('.cf-item')),
+      infos=[].slice.call(document.querySelectorAll('.cf-info')),dots=document.querySelector('.cf-dots'),
+      active=-1,visible=true,raf=0;
+  items.forEach(function(it,i){
+    var b=document.createElement('button');b.type='button';b.className='cf-dot';b.setAttribute('aria-label','Application '+(i+1)+' sur '+items.length);
+    b.addEventListener('click',function(){go(i)});dots.appendChild(b);
+    it.addEventListener('click',function(){if(i!==active)go(i)});
+  });
+  function go(i){
+    i=Math.max(0,Math.min(items.length-1,i));var it=items[i];
+    track.scrollTo({left:it.offsetLeft+it.offsetWidth/2-track.clientWidth/2,behavior:reduce?'auto':'smooth'});
+  }
+  function setActive(i){
+    if(i===active)return;
+    if(active>-1&&players[active])players[active].stop();
+    active=i;
+    items.forEach(function(it,j){it.classList.toggle('act',j===i)});
+    infos.forEach(function(f,j){f.classList.toggle('act',j===i)});
+    [].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j===i?'true':'false')});
+    if(visible&&players[i])players[i].play();
+  }
+  function update(){
+    raf=0;
+    var c=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;
+    items.forEach(function(it,i){
+      var d=(it.offsetLeft+it.offsetWidth/2-c)/it.offsetWidth;
+      it.style.setProperty('--dc',Math.max(-1.5,Math.min(1.5,d)).toFixed(3));
+      it.style.setProperty('--a',Math.min(Math.abs(d),1).toFixed(3));
+      if(Math.abs(d)<bd){bd=Math.abs(d);best=i}
+    });
+    setActive(best);
+  }
+  function req(){if(!raf)raf=requestAnimationFrame(update)}
+  track.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',function(){go(active<0?0:active);req()});
+  cf.querySelector('.prev').addEventListener('click',function(){go(active-1)});
+  cf.querySelector('.next').addEventListener('click',function(){go(active+1)});
+  cf.setAttribute('tabindex','0');
+  cf.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();go(active+1)}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(active-1)}
+  });
+  /* lecture uniquement quand le carrousel est visible à l'écran */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      visible=es[0].isIntersecting;
+      if(active<0)return;
+      if(visible)players[active].play();else players[active].stop();
+    },{threshold:.35}).observe(cf);
+  }
+  go(0);update();
+})();
+</script>
+</body>
+</html>

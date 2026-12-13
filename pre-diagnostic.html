@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#F5F6F8; --navy-2:#9AA3BD; --teal:#0A6CFF; --teal-d:#1A4FF0; --teal-l:rgba(10,108,255,.14);
-    --ink:#F5F6F8; --muted:#9AA3BD; --line:rgba(255,255,255,.14); --bg:#03040B; --card:rgba(255,255,255,.07);
+    --navy:#F5F6F8; --navy-2:#9AA3BD; --teal:#0866f5; --teal-d:#0866f5; --teal-l:rgba(8,102,245,.14);
+    --ink:#F5F6F8; --muted:#9AA3BD; --line:rgba(255,255,255,.14); --bg:#080b16; --card:rgba(255,255,255,.07);
     --panel:#0A1230;
     --r:16px;
   }
@@ -30,7 +30,7 @@
   .screen{display:none;animation:in .45s ease both}
   .screen.on{display:block}
   @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .eyebrow{display:inline-block;font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6FA8FF;background:var(--teal-l);padding:5px 10px;border-radius:999px;margin-bottom:18px}
+  .eyebrow{display:inline-block;font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0866f5;background:var(--teal-l);padding:5px 10px;border-radius:999px;margin-bottom:18px}
   .hero h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin-bottom:16px}
   .hero p.lead{font-size:18px;color:var(--muted);max-width:560px;margin-bottom:28px}
   .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 32px}
@@ -38,20 +38,20 @@
   .perk b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:22px;color:var(--navy)}
   .perk span{font-size:13px;color:var(--muted)}
   .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;border:0;border-radius:12px;padding:15px 24px;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(10,108,255,.35)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(8,102,245,.35)}
   .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
   .btn.teal{background:linear-gradient(135deg,var(--teal),var(--teal-d))}
   .ghost{background:none;border:0;color:var(--muted);font-size:14px;padding:8px 0;margin-top:22px}
   .ghost:hover{color:var(--navy)}
   .note{font-size:13px;color:var(--muted);margin-top:14px}
-  .qlabel{font-size:13px;font-weight:600;color:#6FA8FF;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  .qlabel{font-size:13px;font-weight:600;color:#0866f5;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
   .q h2{font-size:clamp(22px,3.6vw,30px);line-height:1.25;margin-bottom:8px}
   .q .help{color:var(--muted);margin-bottom:24px}
   .opts{display:grid;gap:10px;margin-top:20px}
   .opts.grid{grid-template-columns:repeat(2,1fr)}
   .opt{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:16px;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
-  .opt:hover{border-color:var(--teal);box-shadow:0 4px 14px rgba(10,108,255,.18);transform:translateY(-1px)}
-  .opt.sel{border-color:var(--teal-d);background:rgba(10,108,255,.12)}
+  .opt:hover{border-color:var(--teal);box-shadow:0 4px 14px rgba(8,102,245,.18);transform:translateY(-1px)}
+  .opt.sel{border-color:var(--teal-d);background:rgba(8,102,245,.12)}
   .opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
   .opt.sel .k{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
   .field{margin-bottom:16px}
@@ -79,12 +79,12 @@
   .bar .lab b{font-weight:600}
   .bar .tr{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
   .bar .tr i{display:block;height:100%;width:0;border-radius:6px;background:var(--teal-d);transition:width 1s ease .3s}
-  .bar.low .tr i{background:#FF6A13}
+  .bar.low .tr i{background:#e64a1a}
   .hours b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:44px;color:var(--navy);line-height:1}
   .hours p{color:var(--muted);font-size:14px;margin-top:8px}
   .hours small{display:block;font-size:12px;color:var(--muted);margin-top:12px;font-style:italic}
   .tips{display:grid;gap:12px;margin-top:16px}
-  .tip{background:var(--card);border:1px solid var(--line);border-left:4px solid #FF6A13;border-radius:12px;padding:16px 18px}
+  .tip{background:var(--card);border:1px solid var(--line);border-left:4px solid #e64a1a;border-radius:12px;padding:16px 18px}
   .tip b{display:block;color:var(--navy);margin-bottom:4px}
   .tip p{color:var(--muted);font-size:15px}
   .cta{margin-top:24px;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;border-radius:22px;padding:30px}
@@ -102,7 +102,7 @@
     .grid2{grid-template-columns:1fr}
   }
   .btn.ghost-outline{background:transparent;border:1.5px solid var(--line);color:var(--navy);box-shadow:none}
-  .btn.ghost-outline:hover{border-color:var(--teal);box-shadow:none;background:rgba(10,108,255,.08)}
+  .btn.ghost-outline:hover{border-color:var(--teal);box-shadow:none;background:rgba(8,102,245,.08)}
   @media print{
     *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
     body{background:var(--bg)!important}
@@ -118,7 +118,7 @@
   :where(.sib-form-message-panel) { display: none; }
   :where(.sib-form-message-panel .sib-notification__icon) { width: 20px; height: 20px; }
   #sib-container input::placeholder, #sib-container textarea::placeholder { font-family: inherit; color: #6c7288; }
-  #sib-container a { text-decoration: underline; color: #6FA8FF; }
+  #sib-container a { text-decoration: underline; color: #0866f5; }
 </style>
 <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
 
@@ -135,8 +135,8 @@
     border:1.5px solid var(--line)!important;border-radius:12px!important;padding:14px 16px!important;
   }
   .sib-input .input:focus, .sib-sms-input .input:focus{outline:none!important;border-color:var(--teal-d)!important}
-  .sib-input .input.invalid{border-color:#FF6A13!important;background:rgba(255,106,19,.06)!important}
-  .field-error{display:none;color:#FF6A13;font-size:13px;margin-top:6px}
+  .sib-input .input.invalid{border-color:#e64a1a!important;background:rgba(230,74,26,.06)!important}
+  .field-error{display:none;color:#e64a1a;font-size:13px;margin-top:6px}
   .field-error.show{display:block}
   .sib-sms-tooltip__box{background:var(--panel)!important;color:var(--muted)!important;border:1px solid var(--line)!important}
   .entry__choice span{color:var(--muted)!important;background:transparent!important}
@@ -147,8 +147,8 @@
     background:linear-gradient(135deg,var(--teal),var(--teal-d))!important;color:#fff!important;border:0!important;
     border-radius:12px!important;padding:15px 24px!important;width:100%!important;justify-content:center!important;
   }
-  #error-message{background:rgba(255,106,19,.14)!important;border-color:#FF6A13!important;color:#FFC8A8!important}
-  #success-message{background:rgba(24,184,158,.14)!important;border-color:#18B89E!important;color:#6EE7C0!important}
+  #error-message{background:rgba(230,74,26,.14)!important;border-color:#e64a1a!important;color:#ffd3c6!important}
+  #success-message{background:rgba(8,102,245,.14)!important;border-color:#0866f5!important;color:#0866f5!important}
 </style>
 </head>
 <body>
@@ -288,7 +288,7 @@
   <section class="screen" id="s-result">
     <div class="res-head">
       <div class="gauge">
-        <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.18)" stroke-width="12" fill="none"/><circle id="gArc" cx="75" cy="75" r="64" stroke="#0A6CFF" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" style="transition:stroke-dashoffset 1.2s ease .2s"/></svg>
+        <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.18)" stroke-width="12" fill="none"/><circle id="gArc" cx="75" cy="75" r="64" stroke="#0866f5" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" style="transition:stroke-dashoffset 1.2s ease .2s"/></svg>
         <div class="val"><div><b id="rScore">0</b><span>sur 100</span></div></div>
       </div>
       <div>
@@ -535,7 +535,7 @@ function radar(v){
   for(let k=0;k<n;k++){const[x,y]=pt(k,R);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.14)"/>`;
     const[lx,ly]=pt(k,R+18);h+=`<text x="${lx}" y="${ly}" font-size="11" font-family="Plus Jakarta Sans" fill="#9AA3BD" text-anchor="middle" dominant-baseline="middle">${DIMS[k]}</text>`}
   const poly=v.map((x,k)=>pt(k,R*Math.max(x,1)/20).join(',')).join(' ');
-  h+=`<polygon points="${poly}" fill="rgba(10,108,255,.22)" stroke="#0A6CFF" stroke-width="2" style="transform-origin:${cx}px ${cy}px;animation:grow .9s ease .3s both"/>`;
+  h+=`<polygon points="${poly}" fill="rgba(8,102,245,.22)" stroke="#0866f5" stroke-width="2" style="transform-origin:${cx}px ${cy}px;animation:grow .9s ease .3s both"/>`;
   h+=`<style>@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}</style>`;
   svg.innerHTML=h;
 }

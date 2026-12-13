@@ -18,24 +18,24 @@
 <link rel="stylesheet" href="css/site.css">
 <style>
 .ecase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.ecase{position:relative;overflow:hidden;padding:30px 28px 26px;display:flex;flex-direction:column;gap:0;border:1px solid rgba(10,102,255,.08);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-.ecase::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:#0A66FF;transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease}
-.ecase:hover{transform:translateY(-6px);border-color:rgba(10,102,255,.24);box-shadow:0 22px 50px rgba(18,38,78,.10)}
+.ecase{position:relative;overflow:hidden;padding:30px 28px 26px;display:flex;flex-direction:column;gap:0;border:1px solid rgba(8,102,245,.08);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.ecase::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:#0866f5;transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease}
+.ecase:hover{transform:translateY(-6px);border-color:rgba(8,102,245,.24);box-shadow:0 22px 50px rgba(18,38,78,.10)}
 .ecase:hover::before{transform:scaleY(1)}
 .ecase-head{position:relative;padding-right:66px;margin-bottom:16px}
-.ecase-index{position:absolute;right:0;top:-8px;font-family:"Plus Jakarta Sans",sans-serif;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.06em;color:rgba(10,102,255,.08);transition:color .3s ease,transform .3s ease}
-.ecase:hover .ecase-index{color:rgba(10,102,255,.14);transform:translateY(-2px)}
-.ecase .tag{display:inline-block;font-family:"DM Sans",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#0A66FF;background:rgba(10,108,255,.08);padding:6px 12px;border-radius:20px;margin-bottom:13px}
+.ecase-index{position:absolute;right:0;top:-8px;font-family:"Plus Jakarta Sans",sans-serif;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.06em;color:rgba(8,102,245,.08);transition:color .3s ease,transform .3s ease}
+.ecase:hover .ecase-index{color:rgba(8,102,245,.14);transform:translateY(-2px)}
+.ecase .tag{display:inline-block;font-family:"DM Sans",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#0866f5;background:rgba(8,102,245,.08);padding:6px 12px;border-radius:20px;margin-bottom:13px}
 .ecase h3{font-size:20px;letter-spacing:-.03em;line-height:1.28;margin:0}
 .ecase-context{font-size:12.5px;color:#6A7690;font-weight:600;line-height:1.55;padding:0 0 17px;margin:0;border-bottom:1px solid rgba(64,80,111,.10)}
 .ecase-flow{display:grid;grid-template-columns:1fr 32px 1fr;gap:10px;align-items:stretch;padding:18px 0}
 .ecase-step{padding:14px 14px 13px;border-radius:14px;background:#F7F9FC;border:1px solid rgba(64,80,111,.07)}
-.ecase-step.solution{background:rgba(10,102,255,.045);border-color:rgba(10,102,255,.10)}
-.ecase-label{display:block;font-family:"DM Sans",sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.075em;color:#0A66FF;margin-bottom:6px;font-weight:700}
+.ecase-step.solution{background:rgba(8,102,245,.045);border-color:rgba(8,102,245,.10)}
+.ecase-label{display:block;font-family:"DM Sans",sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.075em;color:#0866f5;margin-bottom:6px;font-weight:700}
 .ecase-step p{font-size:12.5px;color:#40506F;font-weight:600;line-height:1.5;margin:0}
-.ecase-arrow{display:flex;align-items:center;justify-content:center;color:#0A66FF;font-size:21px;font-weight:700;transition:transform .3s ease}
+.ecase-arrow{display:flex;align-items:center;justify-content:center;color:#0866f5;font-size:21px;font-weight:700;transition:transform .3s ease}
 .ecase:hover .ecase-arrow{transform:translateX(3px)}
-.ecase-result{margin-top:auto;padding:16px 17px 17px;border-radius:15px;background:linear-gradient(135deg,rgba(10,102,255,.075),rgba(10,102,255,.025));border:1px solid rgba(10,102,255,.10)}
+.ecase-result{margin-top:auto;padding:16px 17px 17px;border-radius:15px;background:linear-gradient(135deg,rgba(8,102,245,.075),rgba(8,102,245,.025));border:1px solid rgba(8,102,245,.10)}
 .ecase-result .ecase-label{margin-bottom:7px}
 .ecase-result p{font-size:13.5px;color:#263653;font-weight:700;line-height:1.5;margin:0}
 @media (max-width:860px){.ecase-grid{grid-template-columns:1fr}}
@@ -64,7 +64,7 @@
   </div>
   <div class="mobmenu" id="mobmenu">
     <a href="index.html#offre">Solutions</a><a href="audit.html">Audit</a><a href="formation.html">Formation</a><a href="etudes-de-cas.html">Étude de cas</a><a href="ressources.html">Ressources</a>
-    <a href="rendez-vous.html" style="background:#F6511D;text-align:center;margin-top:6px">Réserver un appel</a>
+    <a href="rendez-vous.html" style="background:#e64a1a;text-align:center;margin-top:6px">Réserver un appel</a>
   </div>
 </header>
 
