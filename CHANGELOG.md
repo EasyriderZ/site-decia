@@ -3,6 +3,24 @@
 Historique des évolutions du site, par date. Pas de numéros de version : on
 documente ce qui change et pourquoi, dans l'ordre chronologique.
 
+## 2026-12-13
+
+### Modifié — palette de couleurs unifiée sur tout le site
+- Palette unique : bleu `#0866f5`, orange `#e64a1a` (boutons d'action et petites
+  pastilles uniquement), fond sombre `#080b16`, fonds clairs `#eaf1fc` / `#f5f8fd`,
+  texte `#101529`. Variables centralisées dans `css/site.css` (`:root`) ; les
+  anciens noms (`--coral`, `--teal`, `--amber`, `--violet`, `--lime`) sont des
+  alias vers cette palette.
+- Tuiles, pastilles numérotées, graphiques et icônes en bleu plat ; ombres et
+  halos retirés ; titres en dégradé bleu.
+- Couleurs en dur remplacées dans toutes les pages (y compris guides,
+  calculateur, présentation, animations et `realisations.html`).
+- Pied de page en bleu nuit uni ; `theme-color` et manifest alignés (`#080b16`).
+- Accueil et audit : un seul bouton orange « Réaliser un pré-diagnostic gratuit ».
+- Ajouté : `robots.txt`, `sitemap.xml`, balises canoniques, JSON-LD et titres
+  « à Dreux » (index, audit, formation) ; page modèle `realisations.html`
+  (noindex, hors menu et sitemap).
+
 ## 2026-10-06
 
 ### Ajouté — formulaire de contact Brevo en bas de `presentation.html`

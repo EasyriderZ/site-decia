@@ -170,8 +170,8 @@ Page enrichie avec les composants animés de `css/components.css` / `js/componen
 
 - Bouton CTA du hero avec halo pulsant (`dc-cta-glow`).
 - Réseau de particules animé en fond de la section CTA finale (`dc-network-wrap` + `canvas[data-dc-network]`).
-- Carte « IA pour les dirigeants » mise en avant (bordure ambre + badge « Formation la plus stratégique »).
-- Pictogrammes colorés (vert / ambre / violet / cyan / rose / corail) sur **tous** les pictogrammes de la page : les 3 chips du hero, les chips et le process-table de la formation 01, les 6 familles de ROI et les chips de la formation 02, l'icône de la charte IA, les chips de la formation 03, les 3 cartes « Trois formations, trois publics » et les 3 coches du CTA final (vert, uniforme).
+- Carte « IA pour les dirigeants » mise en avant (bordure bleue + badge « Formation la plus stratégique »).
+- Pictogrammes en bleu unique (palette unifiée depuis déc. 2026, voir CHANGELOG) sur **tous** les pictogrammes de la page : les 3 chips du hero, les chips et le process-table de la formation 01, les 6 familles de ROI et les chips de la formation 02, l'icône de la charte IA, les chips de la formation 03, les 3 cartes « Trois formations, trois publics » et les 3 coches du CTA final.
 - Labels « Ce que couvre la formation » / « Contenu » (tableau formation 01) et « Matin » / « Après-midi » (formation 03) passés en bleu accent (`var(--accent)`), au lieu du gris mono par défaut.
 - Bloc « Et après la formation ? » (funnel Formation → Audit → Automatisation) retiré de la page — jugé redondant. L'alternance de fond gris/noir a été réajustée en conséquence (le CTA final passe de `section-pad alt` à `section-pad` simple pour garder l'alternance correcte).
 - Barre de progression de lecture (3px, dégradé de marque) fixée en haut de la page, se remplit selon l'avancement du scroll — JS pur, sans dépendance.
